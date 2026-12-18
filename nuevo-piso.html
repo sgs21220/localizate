@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Añade a Localizate el piso que quieres comprobar: rellena lo que tengas y lo verás en 3D.">
+  <title>Añadir un piso en Localizate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Lexend:wght@400;500&display=swap">
+  <link rel="stylesheet" href="sitio.css?v=15">
+</head>
+<body class="oscuro">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="cab">
+    <div class="cab__in">
+      <a class="marca-web" href="index.html">Localizate</a>
+      <nav class="cab__nav" aria-label="Principal"><span data-cuenta></span></nav>
+    </div>
+  </header>
+
+  <main id="main" class="pagina pagina--ancha">
+    <ol class="progreso" id="progreso" aria-label="Pasos para añadir el piso">
+      <li data-ir="0">Qué necesito</li><li data-ir="1">El anuncio</li><li data-ir="2">El plano</li><li data-ir="3">Las estancias</li><li data-ir="4">Dudas</li><li data-ir="5">Revisar</li>
+    </ol>
+
+    <!-- 0. Lo que hace falta -->
+    <section class="paso" data-paso="0" aria-labelledby="p0-t">
+      <h1 id="p0-t">Añade el piso que quieres comprobar</h1>
+      <p class="entradilla">Rellena lo que tengas. Lo que falte quedará pendiente.</p>
+      <ul class="necesito">
+        <li><span class="etq etq--clave">Necesario</span><div><h2>Las medidas de cada estancia</h2><p>Largo y ancho de cada habitación, cocina, baño… Con ellas se monta el 3D a escala real. Si tienes el plano, se miden solas.</p></div></li>
+        <li><span class="etq">Recomendable</span><div><h2>El plano del piso</h2><p>Una foto o captura del plano del anuncio. Sobre él marcas las habitaciones y la distribución sale exacta.</p></div></li>
+        <li><span class="etq">Opcional</span><div><h2>Los datos del anuncio</h2><p>El enlace, el precio, los metros, la planta, si tiene ascensor… Aparecen en la carpeta del piso.</p></div></li>
+        <li><span class="etq">Opcional</span><div><h2>La altura del techo</h2><p>Si no la sabes, se usa 2,50 m y se marca como provisional.</p></div></li>
+        <li><span class="etq">Opcional</span><div><h2>Tus dudas para el dueño</h2><p>Lo que quieres preguntar antes de firmar.</p></div></li>
+        <li><span class="etq">Después</span><div><h2>Tus fotos 360° de la visita</h2><p>Se suben desde el visor del piso, cuando ya esté creado.</p></div></li>
+      </ul>
+      <div class="acciones-paso"><button class="boton" type="button" data-siguiente>Empezar</button></div>
+    </section>
+
+    <!-- 1. El anuncio -->
+    <section class="paso" data-paso="1" hidden aria-labelledby="p1-t">
+      <h1 id="p1-t">El anuncio</h1>
+      <p class="entradilla">Solo hace falta un nombre para reconocerlo. Lo demás, si lo tienes.</p>
+      <form class="form form--rejilla" id="f-anuncio" novalidate>
+        <div class="campo campo--entero"><label for="a-nombre">Nombre del piso</label><input id="a-nombre" required placeholder="Por ejemplo: Piso de Benimaclet, calle Reus"></div>
+        <div class="campo campo--entero"><label for="a-enlace">Enlace del anuncio</label><input id="a-enlace" type="url" placeholder="https://…"></div>
+        <div class="campo"><label for="a-barrio">Barrio y ciudad</label><input id="a-barrio" placeholder="Benimaclet, València"></div>
+        <div class="campo"><label for="a-precio">Precio (€/mes)</label><input id="a-precio" inputmode="decimal"></div>
+        <div class="campo"><label for="a-m2">Superficie (m²)</label><input id="a-m2" inputmode="decimal"></div>
+        <div class="campo"><label for="a-hab">Habitaciones</label><input id="a-hab" inputmode="numeric"></div>
+        <div class="campo"><label for="a-banos">Baños</label><input id="a-banos" inputmode="numeric"></div>
+        <div class="campo"><label for="a-planta">Planta</label><input id="a-planta" placeholder="3ª, bajo…"></div>
+        <fieldset class="campo campo--opciones"><legend>Ascensor</legend><label><input type="radio" name="ascensor" value="sí"> Sí</label><label><input type="radio" name="ascensor" value="no"> No</label><label><input type="radio" name="ascensor" value="" checked> No lo sé</label></fieldset>
+        <fieldset class="campo campo--opciones"><legend>Amueblado</legend><label><input type="radio" name="amueblado" value="sí"> Sí</label><label><input type="radio" name="amueblado" value="no"> No</label><label><input type="radio" name="amueblado" value="" checked> No lo sé</label></fieldset>
+        <div class="campo"><label for="a-techo">Altura del techo (m)</label><input id="a-techo" inputmode="decimal" placeholder="2,50" aria-describedby="a-techo-ayuda"><p class="ayuda" id="a-techo-ayuda">Si la dejas vacía, se usa 2,50 m como provisional.</p></div>
+        <p class="error campo--entero" id="e-anuncio" aria-live="polite"></p>
+      </form>
+      <div class="acciones-paso"><button class="enlace-cab" type="button" data-anterior>Atrás</button><button class="boton" type="button" data-siguiente>Seguir</button></div>
+    </section>
+
+    <!-- 2. El plano -->
+    <section class="paso" data-paso="2" hidden aria-labelledby="p2-t">
+      <h1 id="p2-t">El plano</h1>
+      <p class="entradilla">Sube una imagen del plano (una captura del anuncio sirve). Si no tienes, sigue sin él y escribirás las medidas a mano.</p>
+      <label class="subida" id="subida-plano">
+        <input type="file" accept="image/*" id="f-plano" class="visually-hidden">
+        <span class="subida__t">Elegir la imagen del plano</span>
+        <span class="subida__s">JPG o PNG</span>
+      </label>
+      <p class="ayuda" id="plano-estado" aria-live="polite"></p>
+      <div class="acciones-paso"><button class="enlace-cab" type="button" data-anterior>Atrás</button><button class="enlace-cab" type="button" id="sin-plano">No tengo plano</button><button class="boton" type="button" data-siguiente id="seguir-plano" disabled>Seguir con este plano</button></div>
+    </section>
+
+    <!-- 3. Las estancias -->
+    <section class="paso" data-paso="3" hidden aria-labelledby="p3-t">
+      <h1 id="p3-t">Las estancias</h1>
+
+      <div id="modo-plano">
+        <p class="entradilla" id="instruccion-plano">Primero, la escala: toca dos puntos del plano entre los que sepas la medida (por ejemplo, los extremos de una cota) y escribe cuántos metros son.</p>
+        <fieldset class="herramientas" id="herramientas" disabled>
+          <legend>Qué vas a dibujar</legend>
+          <label><input type="radio" name="herramienta" value="estancia" checked> Estancia</label>
+          <label><input type="radio" name="herramienta" value="puerta"> Puerta</label>
+          <label><input type="radio" name="herramienta" value="ventana"> Ventana</label>
+          <span class="ayuda" id="ayuda-herramienta">Arrastra de una esquina a la opuesta.</span>
+        </fieldset>
+        <div class="editor" id="editor">
+          <span id="editor-img"></span>
+          <svg id="editor-svg" class="editor__capa"></svg>
+        </div>
+        <form class="escala" id="f-escala" hidden novalidate>
+          <label for="escala-m">Esa distancia mide</label>
+          <input id="escala-m" inputmode="decimal" placeholder="3,77" required> <span>metros</span>
+          <button class="boton boton--peq" type="submit">Fijar escala</button>
+          <button class="enlace-cab" type="button" id="escala-otra">Marcar otra vez</button>
+        </form>
+        <form class="nueva-estancia" id="f-dibujada" hidden novalidate>
+          <label for="dib-nombre">¿Qué estancia es?</label>
+          <input id="dib-nombre" list="tipos" required placeholder="Dormitorio 1">
+          <span class="ayuda" id="dib-medidas"></span>
+          <button class="boton boton--peq" type="submit">Añadir</button>
+          <button class="enlace-cab" type="button" id="dib-cancelar">Cancelar</button>
+        </form>
+      </div>
+
+      <div id="modo-manual" hidden>
+        <p class="entradilla">Escribe el largo y el ancho de cada estancia. Las colocaremos una al lado de otra: la distribución será aproximada.</p>
+        <label class="casilla"><input type="checkbox" id="puertas-auto" checked> Poner una puerta entre cada estancia y la siguiente</label>
+        <form class="nueva-estancia nueva-estancia--manual" id="f-manual" novalidate>
+          <div class="campo"><label for="man-nombre">Estancia</label><input id="man-nombre" list="tipos" required placeholder="Dormitorio 1"></div>
+          <div class="campo"><label for="man-largo">Largo (m)</label><input id="man-largo" inputmode="decimal" required></div>
+          <div class="campo"><label for="man-ancho">Ancho (m)</label><input id="man-ancho" inputmode="decimal" required></div>
+          <button class="boton boton--peq" type="submit">Añadir</button>
+        </form>
+      </div>
+      <datalist id="tipos"><option value="Dormitorio 1"><option value="Dormitorio 2"><option value="Dormitorio 3"><option value="Salón"><option value="Cocina"><option value="Baño"><option value="Pasillo"><option value="Recibidor"><option value="Balcón"><option value="Terraza"></datalist>
+
+      <p class="error" id="e-estancias" aria-live="polite"></p>
+      <h2 class="subtitulo">Estancias añadidas</h2>
+      <ul class="lista-estancias" id="lista-estancias"><li class="vacio">Aún no hay ninguna.</li></ul>
+      <div id="bloque-aberturas" hidden>
+        <h2 class="subtitulo">Puertas y ventanas</h2>
+        <ul class="lista-estancias" id="lista-aberturas"><li class="vacio">Aún no hay ninguna. Sin puertas, en el 3D se pueden atravesar las paredes.</li></ul>
+      </div>
+      <div class="acciones-paso"><button class="enlace-cab" type="button" data-anterior>Atrás</button><button class="boton" type="button" data-siguiente>Seguir</button></div>
+    </section>
+
+    <!-- 4. Dudas -->
+    <section class="paso" data-paso="4" hidden aria-labelledby="p4-t">
+      <h1 id="p4-t">Tus dudas para el dueño</h1>
+      <p class="entradilla">Marca las que te sirvan y añade las tuyas. Irán a la carpeta del piso.</p>
+      <fieldset class="sugeridas" id="sugeridas">
+        <legend class="visually-hidden">Preguntas habituales</legend>
+        <label><input type="checkbox" value="¿Hay humedades o goteras en alguna habitación?"> ¿Hay humedades o goteras en alguna habitación?</label>
+        <label><input type="checkbox" value="¿Qué gastos y suministros incluye el precio?"> ¿Qué gastos y suministros incluye el precio?</label>
+        <label><input type="checkbox" value="¿Cuánto es la fianza y cuántos meses se pagan por adelantado?"> ¿Cuánto es la fianza y cuántos meses se pagan por adelantado?</label>
+        <label><input type="checkbox" value="¿Se puede empadronar en el piso?"> ¿Se puede empadronar en el piso?</label>
+        <label><input type="checkbox" value="¿Qué muebles y electrodomésticos se quedan?"> ¿Qué muebles y electrodomésticos se quedan?</label>
+      </fieldset>
+      <form class="nueva-duda" id="f-duda" novalidate>
+        <label for="duda" class="visually-hidden">Otra duda</label>
+        <input id="duda" placeholder="Escribe otra duda">
+        <button class="boton boton--peq" type="submit">Añadir</button>
+      </form>
+      <ul class="lista-dudas" id="lista-dudas"></ul>
+      <div class="acciones-paso"><button class="enlace-cab" type="button" data-anterior>Atrás</button><button class="boton" type="button" data-siguiente>Revisar</button></div>
+    </section>
+
+    <!-- 5. Revisar -->
+    <section class="paso" data-paso="5" hidden aria-labelledby="p5-t">
+      <h1 id="p5-t">Revisa antes de crear el piso</h1>
+      <p class="entradilla">Lo que aparece como pendiente lo puedes completar después.</p>
+      <dl class="resumen" id="resumen"></dl>
+      <p class="error" id="e-guardar" aria-live="polite"></p>
+      <div class="acciones-paso"><button class="enlace-cab" type="button" data-anterior>Atrás</button><button class="enlace-cab" type="button" id="borrar-piso" hidden>Borrar este piso</button><button class="boton" type="button" id="guardar">Crear el piso y verlo en 3D</button></div>
+    </section>
+  </main>
+
+  <script type="module" src="nuevo-piso.js"></script>
+</body>
+</html>

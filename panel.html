@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Los pasos para recorrer un piso en Localizate: 3D, fotos 360°, desperfectos y render con IA.">
+  <title>Mi panel en Localizate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Lexend:wght@400;500&display=swap">
+  <link rel="stylesheet" href="sitio.css?v=15">
+</head>
+<body class="oscuro">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="cab">
+    <div class="cab__in">
+      <a class="marca-web" href="index.html">Localizate</a>
+      <nav class="cab__nav" aria-label="Principal"><span data-cuenta></span></nav>
+    </div>
+  </header>
+
+  <main id="main" class="pagina">
+    <h1 id="saludo">Tu panel</h1>
+    <p class="entradilla">Sigue estos pasos con el piso de ejemplo. Puedes hacerlos en el orden que quieras y volver cuando necesites.</p>
+
+    <div class="mis-pisos__cab">
+      <h2>Mis pisos</h2>
+      <a class="boton" href="nuevo-piso.html">Añadir un piso</a>
+    </div>
+    <div class="mis-pisos" id="mis-pisos"></div>
+
+    <section class="ficha" aria-labelledby="ficha-t">
+      <img src="recursos/capturas/general.jpg" width="1800" height="1136" alt="Maqueta 3D del piso de Calle de Giménez i Costa">
+      <div>
+        <h2 id="ficha-t">Calle de Giménez i Costa, La Torre</h2>
+        <p class="ficha__ej">Piso de ejemplo</p>
+        <p>1.000 €/mes. 89 m², 5 habitaciones, 1 baño, balcón. 5ª planta sin ascensor.</p>
+      </div>
+      <a class="boton" href="piso.html">Abrir el piso</a>
+    </section>
+
+    <ol class="lista-pasos" id="pasos">
+      <li data-paso="cuenta"><div><h2>Crea tu cuenta</h2><p>Ya está: tu cuenta se ha creado en este navegador.</p></div><span class="estado-paso"></span></li>
+      <li data-paso="piso"><div><h2>Abre el piso en 3D</h2><p>Míralo desde arriba y toca cada estancia para que la persona vaya hasta allí. <a class="enlace" href="piso.html">Abrir en 3D</a></p></div><span class="estado-paso"></span></li>
+      <li data-paso="primera"><div><h2>Recórrelo en primera persona</h2><p>Ponte a la altura de los ojos y comprueba si caben la cama y el escritorio. <a class="enlace" href="piso.html?vista=primera">Ir en primera persona</a></p></div><span class="estado-paso"></span></li>
+      <li data-paso="fotos"><div><h2>Sube tus fotos 360° y marca desperfectos</h2><p>Hazlas en la visita, colócalas en el plano y marca humedades, grietas o lo que no te cuadre. <a class="enlace" href="piso.html?vista=propias">Subir fotos 360°</a></p></div><span class="estado-paso"></span></li>
+      <li data-paso="render"><div><h2>Crea un render realista con IA</h2><p>Elige una vista del 3D y una IA la convierte en una imagen realista. Es orientativa: no sustituye a ver el piso. <a class="enlace" href="piso.html?render=1">Crear render</a></p></div><span class="estado-paso"></span></li>
+      <li data-paso="preguntas"><div><h2>Lleva las preguntas a la visita</h2><p>En la carpeta del piso están las dudas que deja el anuncio, junto a los desperfectos que marques. <a class="enlace" href="piso.html#carpeta">Ver la carpeta</a></p></div><span class="estado-paso"></span></li>
+    </ol>
+  </main>
+
+  <script type="module">
+    import { exigirCuenta, pintarCabecera, progreso } from './cuenta.js';
+    import { leerTodos } from './db.js';
+    const c = exigirCuenta();
+    if (c) {
+      pintarCabecera();
+      document.getElementById('saludo').textContent = `Hola, ${c.nombre}`;
+      const hechos = { cuenta: true, ...progreso() };
+      // Fotos 360° guardadas en este navegador por el visor
+      const fotos = await leerTodos('puntos').catch(() => []);
+      if (fotos.length && fotos.some((p) => p.notas?.length)) hechos.fotos = true;
+
+      // Pisos añadidos por este usuario
+      const pisos = (await leerTodos('pisos').catch(() => [])).filter((p) => p.correo === c.correo).sort((a, b) => b.creado - a.creado);
+      const caja = document.getElementById('mis-pisos');
+      const esc = (t) => String(t).replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
+      const falta = (p) => [!p.plano && 'plano', p.plano && !(p.aberturas || []).some((o) => o.tipo === 'puerta') && 'puertas', !p.precio && 'precio', !p.alturaTecho && 'altura del techo', !p.dudas?.length && 'dudas'].filter(Boolean);
+      caja.innerHTML = pisos.length ? pisos.map((p) => {
+        const sup = p.estancias.reduce((s, r) => s + r.w * r.h, 0).toLocaleString('es-ES', { maximumFractionDigits: 1 });
+        const f = falta(p);
+        return `<section class="ficha ficha--propia"><div><h2>${esc(p.nombre)}</h2><p>${p.estancias.length} estancias, ${sup} m²${p.barrio ? ', ' + esc(p.barrio) : ''}${p.precio ? ', ' + p.precio.toLocaleString('es-ES') + ' €/mes' : ''}.</p>${f.length ? `<p class="falta">Pendiente: ${f.join(', ')}.</p>` : ''}</div><div class="ficha__acciones"><a class="enlace" href="nuevo-piso.html?id=${encodeURIComponent(p.id)}">Editar</a><a class="boton" href="mi-piso.html?id=${encodeURIComponent(p.id)}">Ver en 3D</a></div></section>`;
+      }).join('') : '<p class="vacio">Aún no has añadido ningún piso. Con las medidas de cada estancia basta para verlo en 3D.</p>';
+      document.querySelectorAll('[data-paso]').forEach((li) => {
+        const hecho = !!hechos[li.dataset.paso];
+        li.classList.toggle('is-hecho', hecho);
+        li.querySelector('.estado-paso').textContent = hecho ? 'Hecho' : li.dataset.paso === 'preguntas' ? 'Antes de la visita' : 'Pendiente';
+      });
+    }
+  </script>
+</body>
+</html>

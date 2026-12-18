@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu piso en 3D | Localizate</title>
+  <meta name="description" content="Recorre en 3D el piso que has añadido a Localizate, con tus fotos 360° y tus dudas para el dueño.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@650&family=Lexend:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+        "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+        "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.18/src/index.js",
+        "three-gpu-pathtracer/": "https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.26/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#carpeta">Saltar a la carpeta del piso</a>
+  <p class="sin-piso" id="sin-piso" hidden>No se encuentra este piso en este navegador. <a href="panel.html">Volver a mi panel</a></p>
+
+  <header class="bar">
+    <div class="bar__in">
+      <a class="wordmark" href="index.html">Localizate</a>
+      <p class="bar__piso" id="nombre-piso">Tu piso</p>
+      <nav class="bar__nav" aria-label="Cuenta"><span data-cuenta></span></nav>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="visor" aria-label="Recorrido 3D del piso">
+      <div class="visor__stage" id="stage">
+        <canvas id="lienzo" aria-label="Piso en 3D. Toca el suelo para mover a la persona."></canvas>
+        <div class="marcas" id="marcas"></div>
+        <div class="joystick" id="joystick" aria-hidden="true"><span class="joystick__bola" id="joystick-bola"></span></div>
+        <div class="p360" id="propio" hidden></div>
+        <p class="visor__estado" id="estado" aria-live="polite">Cargando el piso…</p>
+        <noscript><p class="visor__estado">El recorrido 3D necesita JavaScript. La carpeta del piso está abajo.</p></noscript>
+      </div>
+
+      <div class="controles">
+        <div class="barra-modo">
+          <div class="modo" role="group" aria-label="Vista">
+            <button type="button" class="modo__b" data-modo="tercera" aria-pressed="true">Tercera persona</button>
+            <button type="button" class="modo__b" data-modo="primera" aria-pressed="false">Primera persona</button>
+            <button type="button" class="modo__b" data-modo="propias" aria-pressed="false">Mis fotos 360°</button>
+          </div>
+          <div class="opciones">
+            <button type="button" class="opcion opcion--ia" id="abrir-render">Render con IA</button>
+          </div>
+        </div>
+        <p class="controles__ayuda ayuda--tercera">Toca el suelo para mover a la persona. Arrastra para girar y usa la rueda o pellizca para acercarte.</p>
+        <p class="controles__ayuda ayuda--primera">Arrastra para mirar. Muévete con W A S D o las flechas, o con el mando de la esquina en el móvil. Tocar el suelo también te lleva.</p>
+        <p class="controles__ayuda ayuda--propias">Tus propias fotos 360° del piso, colocadas en el plano. Arrastra para mirar, usa la rueda o pellizca para acercarte y marca lo que veas mal. Se guardan solo en este navegador.</p>
+        <div class="salas" role="group" aria-label="Ir a una estancia" id="salas"></div>
+      </div>
+    </section>
+
+    <aside class="carpeta" id="carpeta" aria-labelledby="carpeta-t" tabindex="-1">
+      <div class="carpeta__cab"><h1 id="carpeta-t">Carpeta del piso</h1><a class="opcion opcion--editar" id="editar-piso" href="nuevo-piso.html">Editar</a></div>
+      <dl class="datos" id="datos"></dl>
+
+      <h2>Estancias</h2>
+      <ul class="estancias-lista" id="estancias-lista"></ul>
+      <p class="nota" id="nota-distribucion"></p>
+
+      <h2>Dudas para el dueño</h2>
+      <ol class="preguntas" id="dudas"></ol>
+
+      <h2>Desperfectos vistos</h2>
+      <div id="desperfectos"><p class="vacio">Aún no hay desperfectos marcados.</p></div>
+
+      <h2>Sobre este modelo</h2>
+      <p class="nota"><span id="nota-modelo">Las paredes y los suelos salen de las medidas que has escrito o dibujado.</span> Lo que aparece como <span class="fill">[pendiente]</span> lo puedes completar editando el piso.</p>
+    </aside>
+  </main>
+
+  <dialog class="dialogo" id="render-ia" aria-labelledby="ria-t">
+    <div class="dialogo__cab">
+      <h2 id="ria-t">Render realista con IA</h2>
+      <button type="button" class="opcion" data-cerrar>Cerrar</button>
+    </div>
+    <p class="dialogo__aviso">La IA convierte la vista del 3D en una imagen realista. Puede inventar luz, texturas u objetos: el render es orientativo y no es una foto del piso.</p>
+    <div class="ria-imagenes">
+      <figure><span id="ria-original" hidden></span><figcaption>Vista del 3D</figcaption></figure>
+      <figure><div class="ria-hueco" id="ria-hueco">Aún no hay render.</div><span id="ria-resultado" hidden></span><figcaption>Render con IA (orientativo)</figcaption></figure>
+    </div>
+    <form class="ria-form" id="ria-form" novalidate>
+      <fieldset class="ria-servicio">
+        <legend>Servicio de IA</legend>
+        <label><input type="radio" name="servicio" value="gemini" checked> Gemini (Google)</label>
+        <label><input type="radio" name="servicio" value="openai"> OpenAI</label>
+      </fieldset>
+      <div class="ria-campos">
+        <label for="ria-modelo">Modelo</label>
+        <input id="ria-modelo" autocomplete="off" spellcheck="false">
+        <label for="ria-clave">Clave de API</label>
+        <input id="ria-clave" type="password" autocomplete="off" spellcheck="false" aria-describedby="ria-clave-ayuda">
+        <p class="ria-ayuda" id="ria-clave-ayuda">Se crea en la web del servicio (de pago por imagen). Se usa solo desde este navegador.</p>
+        <label class="ria-check"><input type="checkbox" id="ria-recordar"> Recordar la clave en este navegador</label>
+      </div>
+      <details class="ria-detalles">
+        <summary>Instrucciones para la IA</summary>
+        <textarea id="ria-prompt" rows="5"></textarea>
+      </details>
+      <p class="ria-estado" id="ria-estado" aria-live="polite"></p>
+      <div class="ria-botones">
+        <button type="submit" class="p360__btn" id="ria-crear">Crear render</button>
+        <a class="opcion" id="ria-descargar" download="localizate-render.png" hidden>Descargar render</a>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="mi-piso.js"></script>
+</body>
+</html>

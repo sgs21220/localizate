@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Localizate: mide el piso antes de firmar</title>
+  <meta name="description" content="Pisos de estudiantes en Valencia, en 3D y a escala real a partir del plano del anuncio. Recórrelos, marca desperfectos y llega a la visita sabiendo qué preguntar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Lexend:wght@400;500&display=swap">
+  <link rel="stylesheet" href="portada.css?v=17">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="cab">
+    <a class="marca" href="index.html">Localizate</a>
+    <nav class="cab__nav" aria-label="Principal">
+      <a href="#medidas">Medidas</a>
+      <a href="#anuncio">El anuncio</a>
+      <a href="#tu-piso">Tu piso</a>
+      <span data-cuenta><a href="entrar.html">Entrar</a></span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Portada: titular con su cota, acciones y la lámina plano / 3D -->
+    <section class="portada">
+      <h1>Mide el piso<br>antes de firmar.</h1>
+      <div class="portada__pie">
+        <p class="entradilla">El plano del anuncio, convertido en un piso 3D a escala real.</p>
+        <div class="acciones">
+          <a class="boton" href="piso.html?demo=1">Ver la demo en 3D</a>
+          <a class="enlace" href="entrar.html">Crear cuenta</a>
+        </div>
+      </div>
+
+      <figure class="lamina" id="comparador">
+        <div class="lamina__cota-h" aria-hidden="true"><span class="cota__linea"></span><span class="cota__valor">17,03 m</span></div>
+        <div class="lamina__cuerpo">
+          <div class="comparador" style="--corte: 50%">
+            <img class="comparador__3d" src="recursos/capturas/planta.jpg" width="3200" height="1114" alt="El piso de Calle de Giménez i Costa en 3D visto desde arriba: suelos de baldosa, camas, cocina y baño">
+            <div class="comparador__plano" aria-hidden="true"><svg id="plano-comp" viewBox="-400 -400 17830 6210" preserveAspectRatio="xMidYMid slice"></svg></div>
+            <input class="comparador__rango" type="range" min="0" max="100" value="50" aria-label="Deslizar entre el plano del anuncio y el piso en 3D">
+            <span class="comparador__asa" aria-hidden="true"></span>
+          </div>
+          <div class="lamina__cota-v" aria-hidden="true"><span class="cota__linea"></span><span class="cota__valor">5,41 m</span></div>
+        </div>
+        <figcaption><span>Plano del anuncio</span><span>Calle de Giménez i Costa, La Torre. 89 m², 5 habitaciones, 1.000 €/mes.</span><span>Piso en 3D</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- Render con luz calculada: aparece solo cuando existe recursos/capturas/render.jpg -->
+    <section class="render" id="render" hidden aria-labelledby="render-t">
+      <h2 id="render-t" class="visually-hidden">El piso con luz calculada</h2>
+      <figure class="render__figura">
+        <span class="render__hueco" id="render-hueco"></span>
+        <figcaption>Render del piso de ejemplo calculado por Localizate a partir de su 3D, rayo a rayo y sin IA: lo que se ve es el modelo, no una foto.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Medidas reales, estancia por estancia -->
+    <section class="medidas" id="medidas" aria-labelledby="medidas-t">
+      <div class="medidas__texto">
+        <h2 id="medidas-t">Cada habitación, a su tamaño real.</h2>
+        <p>Los metros de un anuncio no dicen si caben la cama y el escritorio. Aquí te pones de pie en la puerta, a la altura de tus ojos.</p>
+        <table class="tabla-estancias">
+          <caption class="visually-hidden">Estancias del piso de ejemplo con su superficie. Elige una para verla.</caption>
+          <thead><tr><th scope="col">Estancia</th><th scope="col">Superficie</th></tr></thead>
+          <tbody id="filas-estancias"></tbody>
+        </table>
+      </div>
+      <figure class="medidas__vista">
+        <img id="foto-estancia" src="recursos/capturas/dormitorio-2.jpg" width="1800" height="1136" alt="Dormitorio 2 visto en primera persona, con la puerta del balcón al fondo">
+        <figcaption id="pie-estancia">Dormitorio 2. Puerta al balcón.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Lo que el anuncio no cuenta -->
+    <section class="anuncio" id="anuncio" aria-labelledby="anuncio-t">
+      <h2 id="anuncio-t">Lo que el anuncio no te cuenta.</h2>
+      <div class="anuncio__cuerpo">
+        <div class="plano-preguntas">
+          <svg id="plano" role="img" aria-labelledby="plano-t" viewBox="-400 -400 17830 6210"><title id="plano-t">Plano del piso con cinco preguntas para el dueño</title></svg>
+          <div class="pines" id="pines"></div>
+        </div>
+        <div class="anuncio__texto">
+          <p>Los anuncios los hace quien alquila. Localizate lo hacen estudiantes: cruzamos plano, fotos y texto, y apuntamos lo que hay que preguntar antes de firmar.</p>
+          <p class="nota-plano" id="nota-plano" aria-live="polite">Toca una exclamación del plano.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tu piso -->
+    <section class="tu-piso" id="tu-piso" aria-labelledby="tu-piso-t">
+      <h2 id="tu-piso-t">Y después, el piso que tú quieras comprobar.</h2>
+      <ol class="pasos">
+        <li><h3>Sube el plano</h3><p>Una captura del anuncio sirve. Si no hay plano, escribe el largo y el ancho de cada estancia.</p></li>
+        <li><h3>Marca la escala y dibuja</h3><p>Toca una medida que conozcas y dibuja habitaciones, puertas y ventanas encima.</p></li>
+        <li><h3>Recórrelo y apunta</h3><p>Entra en primera persona, sube tus fotos 360° de la visita y marca los desperfectos.</p></li>
+      </ol>
+      <div class="tu-piso__imagen">
+        <img src="recursos/capturas/general.jpg" width="1800" height="1136" alt="Maqueta 3D del piso completo vista en diagonal" loading="lazy">
+      </div>
+    </section>
+
+    <section class="final">
+      <h2>Recorre el piso de ejemplo.</h2>
+      <div class="acciones">
+        <a class="boton" href="piso.html?demo=1">Ver la demo en 3D</a>
+        <a class="enlace" href="entrar.html">Crear cuenta</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Localizate es un proyecto de clase. Las imágenes son capturas del propio 3D de Localizate. Datos y plano del piso de ejemplo: <a href="https://www.idealista.com/inmueble/113277061/">su anuncio en idealista</a>. Texturas y muebles 3D de <a href="https://polyhaven.com">Poly Haven</a> (CC0).</p>
+  </footer>
+
+  <script type="module" src="inicio.js?v=18"></script>
+</body>
+</html>
